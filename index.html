@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kmeans-steps</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>kmeans-steps</h1>
+  <p class="lede">K-means is easy to run and hard to picture. Step through it: assign, update, repeat.</p>
+</header>
+
+<main>
+  <section class="stage">
+    <canvas id="plot" width="1280" height="880" tabindex="0"
+      aria-label="Scatter plot. Click to add a point, drag a centroid to move it."></canvas>
+    <p id="status" class="status" aria-live="polite">Click the plot to add points, or pick a dataset.</p>
+    <dl class="stats">
+      <div><dt>Iteration</dt><dd id="iter">0</dd></div>
+      <div><dt>Points</dt><dd id="count">0</dd></div>
+      <div><dt>Inertia</dt><dd id="inertia">-</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel">
+    <h2>Data</h2>
+    <div class="row" id="datasets" role="group" aria-label="Dataset">
+      <button type="button" data-set="blobs">Blobs</button>
+      <button type="button" data-set="moons">Moons</button>
+      <button type="button" data-set="uniform">Uniform scatter</button>
+      <button type="button" data-set="clear">Clear</button>
+    </div>
+    <div class="row">
+      <button type="button" id="shuffle">Shuffle data</button>
+    </div>
+    <p class="note" id="moons-note" hidden>Moons: k-means draws straight borders between centroids, so with k = 2 it cuts the moons in half instead of separating them.</p>
+
+    <h2>Clustering</h2>
+    <div class="field">
+      <label for="k">k (clusters)</label>
+      <input type="range" id="k" min="2" max="7" value="3">
+      <output id="k-out" for="k">3</output>
+    </div>
+    <div class="field">
+      <label for="init">Initial centroids</label>
+      <select id="init">
+        <option value="random">Random points</option>
+        <option value="plusplus">k-means++</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="lines" checked> Show lines to centroids</label>
+
+    <h2>Run</h2>
+    <div class="row">
+      <button type="button" id="step" class="primary">Step</button>
+      <button type="button" id="run">Run</button>
+      <button type="button" id="reset">Reset centroids</button>
+    </div>
+    <p class="note">Drag a centroid to place it yourself. Shaded areas show which centroid is nearest.</p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
